@@ -7,10 +7,11 @@
 **A [Claude](https://claude.com/claude-code) Agent Skill that finds N+1 queries and related ORM anti-patterns in your code — then rewrites them with the right eager-load and shows the query count drop.**
 
 [![Claude Agent Skill](https://img.shields.io/badge/Claude-Agent%20Skill-8A63D2?logo=anthropic&logoColor=white)](#-install-in-30-seconds)
+[![Validate](https://github.com/windchillscalanthes-ship-it/n-plus-one-hunter/actions/workflows/validate.yml/badge.svg)](https://github.com/windchillscalanthes-ship-it/n-plus-one-hunter/actions/workflows/validate.yml)
+[![Ship-Safe family](https://img.shields.io/badge/Ship--Safe-family-1f2328)](https://github.com/windchillscalanthes-ship-it/ship-safe-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3fb950.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-58a6ff.svg)](CONTRIBUTING.md)
 [![ORMs](https://img.shields.io/badge/Rails%20·%20Django%20·%20Prisma%20·%20SQLAlchemy-supported-336791)](reference/)
-[![Fewer queries](https://img.shields.io/badge/N%2B1-eliminated-3fb950)](reference/patterns.md)
 
 <br/>
 
