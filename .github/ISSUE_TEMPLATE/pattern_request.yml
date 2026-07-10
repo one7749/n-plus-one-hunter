@@ -1,0 +1,37 @@
+name: 📐 New pattern / ORM / framework
+description: Suggest a query anti-pattern, ORM, or framework to cover
+title: "[pattern]: "
+labels: ["enhancement", "pattern"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The best pattern PRs state what loops, why the query count grows, a runnable fix, and a source. This template mirrors that.
+  - type: input
+    id: pattern
+    attributes:
+      label: The pattern or gap
+      description: What query anti-pattern (or ORM/framework) should the skill cover?
+      placeholder: e.g. N+1 through a polymorphic association; Sequelize/TypeORM/Ecto coverage
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Why it's expensive
+      description: What loops, and how does the query count grow with the data (1 + N, N·M, …)?
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: The fix
+      description: Ideally copy-pasteable code (the eager-load / counter-cache / batch), with the before → after query count.
+      render: ruby
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the ORM's official docs that back this up.
+    validations:
+      required: true

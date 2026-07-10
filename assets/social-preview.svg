@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#3fb950"/>
+
+  <!-- title -->
+  <text x="80" y="150" font-size="76" font-weight="bold" fill="#e6edf3">&#128269; n-plus-one-hunter</text>
+  <text x="80" y="212" font-size="34" fill="#8b949e">That list endpoint fires one query per row. This finds it first.</text>
+
+  <!-- before/after code -->
+  <rect x="80" y="262" width="1120" height="196" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="112" y="322" font-size="30"><tspan fill="#ff7b72">&#8722;</tspan><tspan fill="#e6edf3" xml:space="preserve"> posts.each { |p| p.author.name }   </tspan><tspan fill="#6e7681"># 51 queries</tspan></text>
+  <text x="112" y="378" font-size="30"><tspan fill="#3fb950">+</tspan><tspan fill="#e6edf3" xml:space="preserve"> Post.includes(:author)             </tspan><tspan fill="#6e7681"># 2 queries</tspan></text>
+  <text x="112" y="428" font-size="24" fill="#8b949e">Rails &#183; Django &#183; Prisma &#183; SQLAlchemy &#8212; the right eager-load, every time</text>
+
+  <!-- payoff -->
+  <text x="80" y="540" font-size="52" font-weight="bold"><tspan fill="#ff7b72">51 queries</tspan><tspan fill="#e6edf3">  &#8594;  </tspan><tspan fill="#3fb950">2 queries</tspan></text>
+  <text x="80" y="588" font-size="26" fill="#8b949e">A Claude Agent Skill that finds N+1 queries and rewrites them &#8212; part of the Ship-Safe family</text>
+</svg>

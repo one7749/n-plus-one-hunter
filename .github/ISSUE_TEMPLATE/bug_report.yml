@@ -1,0 +1,51 @@
+name: 🐞 Incorrect or unhelpful advice
+description: The skill missed an N+1, gave a wrong fix, or flagged something that was fine
+title: "[bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the advice correct — **accuracy is everything** for this project.
+        If you can, please cite an official source (ORM docs) so we can verify and fix fast.
+  - type: textarea
+    id: code
+    attributes:
+      label: The code you were reviewing
+      description: Paste the controller / serializer / resolver / query. Redact anything sensitive.
+      render: ruby
+    validations:
+      required: true
+  - type: input
+    id: orm
+    attributes:
+      label: ORM & version
+      placeholder: e.g. ActiveRecord 7.1, Django 5.0, Prisma 5.x, SQLAlchemy 2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - Missed an N+1 that is really there
+        - Suggested a fix that doesn't reduce the query count
+        - Suggested a fix that introduced a new problem (e.g. cartesian JOIN)
+        - Flagged something that was actually fine (false positive)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: said
+    attributes:
+      label: What the skill said
+      description: Paste the relevant part of the review.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What's actually correct, and why
+      description: Explain the correct behavior. **Please link a source.**
+    validations:
+      required: true

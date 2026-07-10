@@ -1,0 +1,46 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SKILL.md exists and has valid frontmatter
+        run: |
+          test -f SKILL.md || { echo "::error::SKILL.md is missing"; exit 1; }
+          head -1 SKILL.md | grep -q '^---$' \
+            || { echo "::error::SKILL.md must begin with YAML frontmatter (---)"; exit 1; }
+          grep -q '^name:' SKILL.md \
+            || { echo "::error::frontmatter is missing 'name:'"; exit 1; }
+          grep -q '^description:' SKILL.md \
+            || { echo "::error::frontmatter is missing 'description:'"; exit 1; }
+          name=$(grep -m1 '^name:' SKILL.md | sed 's/^name:[[:space:]]*//')
+          echo "Skill name: $name"
+          test "$name" = "n-plus-one-hunter" \
+            || { echo "::error::name must match the folder (n-plus-one-hunter)"; exit 1; }
+
+      - name: Reference files exist
+        run: |
+          for f in reference/rails.md reference/django.md \
+                   reference/prisma.md reference/sqlalchemy.md \
+                   reference/patterns.md; do
+            test -f "$f" || { echo "::error::missing $f"; exit 1; }
+          done
+
+      - name: Every example has both a slow.* and a fast.*
+        run: |
+          for d in examples/*/; do
+            slow=$(ls "${d}"slow.* 2>/dev/null | head -1 || true)
+            if [ -n "$slow" ]; then
+              ls "${d}"fast.* >/dev/null 2>&1 \
+                || { echo "::error::${d} has a slow.* but no matching fast.*"; exit 1; }
+            fi
+          done
+
+      - run: echo "Skill structure is valid ✅"

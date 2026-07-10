@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">
+  <!-- window -->
+  <rect x="8" y="8" width="804" height="504" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- title bar -->
+  <circle cx="36" cy="34" r="6" fill="#ff5f56"/>
+  <circle cx="58" cy="34" r="6" fill="#ffbd2e"/>
+  <circle cx="80" cy="34" r="6" fill="#27c93f"/>
+  <text x="410" y="39" text-anchor="middle" font-size="14" fill="#8b949e">n-plus-one-hunter &#183; N+1 review</text>
+  <line x1="8" y1="56" x2="812" y2="56" stroke="#30363d" stroke-width="1"/>
+
+  <!-- prompt -->
+  <text x="40" y="93" font-size="15"><tspan fill="#7ee787">&#10095;</tspan><tspan fill="#e6edf3" xml:space="preserve">  Review PostsController#index &#8212; is this an N+1?</tspan></text>
+
+  <!-- before code -->
+  <text x="40" y="126" font-size="14.5" fill="#8b949e"># app/controllers/posts_controller.rb</text>
+  <text x="40" y="151" font-size="14.5"><tspan fill="#e6edf3">posts </tspan><tspan fill="#8b949e">= </tspan><tspan fill="#79c0ff">Post</tspan><tspan fill="#e6edf3">.all</tspan></text>
+  <text x="40" y="176" font-size="14.5"><tspan fill="#e6edf3">posts.each </tspan><tspan fill="#ff7b72">do</tspan><tspan fill="#e6edf3"> |post|</tspan></text>
+  <text x="40" y="201" font-size="14.5"><tspan fill="#e6edf3" xml:space="preserve">  render post.</tspan><tspan fill="#d2a8ff">author</tspan><tspan fill="#e6edf3">.name</tspan><tspan fill="#6e7681" xml:space="preserve">      # &#8592; 1 query per row</tspan></text>
+  <text x="40" y="226" font-size="14.5"><tspan fill="#ff7b72">end</tspan></text>
+
+  <!-- finding box -->
+  <rect x="32" y="248" width="756" height="66" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <text x="52" y="278" font-size="15"><tspan fill="#f85149" font-weight="bold">&#128308;  N+1 detected</tspan><tspan fill="#8b949e"> &#183; </tspan><tspan fill="#e6edf3">1 + N queries</tspan></text>
+  <text x="52" y="300" font-size="13.5" fill="#8b949e">one query for posts, then one query per post for `author` &#8212; ~51 on a 50-row page</text>
+
+  <!-- fix -->
+  <text x="40" y="348" font-size="14.5"><tspan fill="#3fb950">&#9989;  fix</tspan><tspan fill="#8b949e"> &#8212; eager-load the association at the boundary</tspan></text>
+  <text x="40" y="374" font-size="14.5"><tspan fill="#e6edf3">posts </tspan><tspan fill="#8b949e">= </tspan><tspan fill="#79c0ff">Post</tspan><tspan fill="#e6edf3">.</tspan><tspan fill="#d2a8ff">includes</tspan><tspan fill="#e6edf3">(</tspan><tspan fill="#79c0ff">:author</tspan><tspan fill="#e6edf3">)</tspan></text>
+
+  <!-- payoff -->
+  <rect x="32" y="400" width="756" height="80" rx="10" fill="#0b1f14" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="410" y="444" text-anchor="middle" font-size="30" font-weight="bold"><tspan fill="#ff7b72">51 queries</tspan><tspan fill="#e6edf3">  &#8594;  </tspan><tspan fill="#3fb950">2 queries</tspan></text>
+  <text x="410" y="468" text-anchor="middle" font-size="13" fill="#8b949e">constant &#8212; no matter how many rows the page renders</text>
+</svg>
